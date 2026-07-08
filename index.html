@@ -82,10 +82,12 @@
   .app{
     display:grid;
     grid-template-columns: 232px 1fr 280px;
+    grid-template-areas: "sidebar main rail";
     min-height:100vh;
   }
 
   .sidebar{
+    grid-area: sidebar;
     background: linear-gradient(165deg, var(--coral) 0%, var(--coral-deep) 100%);
     color:#fff;
     padding: 28px 18px;
@@ -106,6 +108,7 @@
   .nav-bottom{ display:flex; flex-direction:column; gap:4px; }
 
   .main-col{ display:flex; flex-direction:column; min-width:0; grid-area:main; }
+  .rail{ grid-area: rail; padding:28px 24px 40px; display:flex; flex-direction:column; gap:18px; background:var(--bg); }
   .header{ background:#fff; border-bottom:1px solid var(--line); padding:18px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
   .search-bar{ background:var(--coral-soft); border-radius:12px; padding:11px 18px; display:flex; align-items:center; gap:10px; width:340px; color:var(--coral-deep); }
   .search-bar input{ background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:13.5px; color:var(--ink); width:100%; }
@@ -190,7 +193,7 @@
   .icon-circle{ width:30px; height:30px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center; color:var(--ink-soft); flex-shrink:0; text-decoration:none; }
   .empty-state{ padding:30px 22px; text-align:center; color:var(--muted); font-size:13px; }
 
-  .rail{ padding:28px 24px 40px; display:flex; flex-direction:column; gap:18px; }
+
   .rail-card{ background:var(--card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:20px; }
   .rail-card h3{ font-size:14.5px; font-weight:700; margin-bottom:14px; }
 
@@ -287,184 +290,141 @@
      RESPONSIVO — TABLET (≤ 1100px)
      Sidebar fica só com ícones, rail direita some
      ===================================================== */
+  /* =====================================================
+     RESPONSIVO — TABLET (≤ 1100px)
+     Sidebar só ícones, rail some, main expande
+     ===================================================== */
   @media (max-width: 1100px) {
-    .app{ grid-template-columns: 70px 1fr; }
-
-    /* Sidebar — só ícones */
-    .sidebar{ padding: 24px 12px; }
+    .app{
+      grid-template-columns: 72px 1fr;
+      grid-template-areas: "sidebar main";
+    }
+    .rail{ display:none; }
+    .sidebar{ padding: 24px 10px; }
     .brand span{ display:none; }
     .brand{ padding: 0 0 28px 0; justify-content:center; }
     .brand-mark{ margin:0 auto; }
     .nav-item span{ display:none; }
-    .nav-item{ justify-content:center; padding:12px; }
+    .nav-item{ justify-content:center; padding:12px; gap:0; }
     .nav-item svg{ width:20px; height:20px; }
     .nav-divider{ margin: 10px 4px; }
-
-    /* Rail direita some */
-    .rail{ display:none; }
-
-    /* Header compacta busca */
     .search-bar{ width:220px; }
     .header{ padding: 14px 22px; gap:14px; }
-
-    /* Banner mais compacto */
     .banner{ padding: 24px 28px; }
     .banner-illustration img{ width:80px; height:80px; }
     .banner-text h1{ font-size:21px; }
-
-    /* Content */
     .content{ padding: 22px 24px 40px; }
   }
 
   /* =====================================================
      RESPONSIVO — MOBILE (≤ 768px)
-     Sidebar vira bottom nav, layout em coluna única
+     Sidebar vira bottom nav fixo, main ocupa tudo
      ===================================================== */
   @media (max-width: 768px) {
+    body{ padding-bottom: 66px; }
     .app{
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr auto;
-      grid-template-areas:
-        "header"
-        "main"
-        "bottomnav";
-      padding-bottom: 72px; /* espaço pro bottom nav */
+      grid-template-areas: "sidebar" "main";
     }
-
-    /* Sidebar vira bottom navigation */
+    /* Sidebar → bottom nav */
     .sidebar{
-      grid-area: bottomnav;
+      grid-area: sidebar;
       position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 66px;
-      width: 100%;
+      bottom: 0; left: 0; right: 0; top: auto;
+      height: 66px; width: 100%;
       flex-direction: row;
       align-items: center;
       justify-content: space-around;
-      padding: 0 8px;
-      border-top: 1px solid rgba(255,255,255,0.2);
+      padding: 0 4px;
       border-radius: 0;
       z-index: 100;
     }
     .brand{ display:none; }
     .nav{ flex-direction:row; justify-content:space-around; flex:1; gap:0; }
-    .nav-item{
-      flex-direction:column; gap:4px; padding:8px 10px;
-      font-size:9.5px; font-weight:600;
-      color:rgba(255,255,255,0.75);
-      border-radius:12px;
-    }
+    .nav-item{ flex-direction:column; align-items:center; gap:3px; padding:8px 10px; border-radius:12px; color:rgba(255,255,255,0.75); }
     .nav-item span{ display:block; font-size:9px; font-weight:600; }
     .nav-item svg{ width:20px; height:20px; }
     .nav-item.active{ background:rgba(255,255,255,0.18); color:#fff; box-shadow:none; }
     .nav-divider{ display:none; }
     .nav-bottom{ flex-direction:row; }
-
-    /* main-col ocupa tudo */
-    .main-col{ grid-area: main; min-width:0; }
+    .main-col{ grid-area: main; min-width:0; width:100%; }
     .rail{ display:none; }
-
-    /* Header mobile */
-    .header{ padding: 12px 16px; gap:10px; flex-wrap:wrap; }
-    .search-bar{ width:100%; order:2; flex:1 1 100%; }
-    .header-clock{ display:none; } /* some no mobile, fica no banner */
-    .header-right{ order:1; margin-left:auto; gap:10px; }
+    /* Header */
+    .header{ padding: 12px 14px; gap:10px; flex-wrap:wrap; }
+    .header > div:first-child{ order:2; flex:1 1 100%; }
+    .header > div:first-child .search-bar{ width:100%; }
+    .header > div:first-child .header-clock{ display:none; }
+    .header-right{ order:1; margin-left:auto; gap:8px; }
     .profile-name span{ display:none; }
     .profile-name{ font-size:12px; }
-
     /* Content */
-    .content{ padding: 16px 14px 24px; }
-    .page-label{ font-size:11px; margin-bottom:12px; }
-
-    /* Banner — coluna única, GIF embaixo */
-    .banner{
-      flex-direction:column;
-      align-items:flex-start;
-      padding: 22px 20px 16px;
-      gap:16px;
-      border-radius:18px;
-    }
-    .banner-text{ max-width:100%; }
-    .banner-text h1{ font-size:19px; }
-    .banner-text p{ font-size:12.5px; margin-bottom:14px; }
-    .banner-illustration{ display:flex; justify-content:flex-end; width:100%; }
+    .content{ padding: 14px 12px 20px; }
+    .page-label{ font-size:11px; margin-bottom:10px; }
+    /* Banner */
+    .banner{ flex-direction:row; align-items:center; padding:20px 18px; border-radius:18px; gap:12px; }
+    .banner::after{ display:none; }
+    .banner-text{ max-width:calc(100% - 90px); }
+    .banner-text h1{ font-size:17px; }
+    .banner-text p{ font-size:12px; margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .banner-cta{ font-size:12px; padding:8px 14px; }
     .banner-illustration img{ width:70px; height:70px; }
-
-    /* Feature cards — coluna */
-    .feature-card{ flex-direction:column; align-items:flex-start; gap:14px; }
-    .feature-thumb{ width:48px; height:48px; border-radius:12px; }
+    .banner-clock{ display:flex !important; align-items:center; gap:5px; font-size:10.5px; color:rgba(255,255,255,0.88); font-family:"JetBrains Mono",monospace; margin-bottom:5px; }
+    /* Cards */
+    .stack{ gap:12px; margin-bottom:14px; }
+    .card{ padding:14px 14px; }
+    .feature-card{ gap:12px; }
+    .feature-thumb{ width:52px; height:52px; border-radius:12px; }
     .feature-tag{ font-size:8px; padding:2px 5px; top:-5px; left:-5px; }
-    .feature-action{ width:100%; align-items:flex-start; flex-direction:row; flex-wrap:wrap; }
-    .btn-join{ font-size:12px; padding:9px 16px; }
-
-    /* Feature title font */
-    .feature-title{ font-size:14.5px; }
+    .feature-title{ font-size:14px; }
     .feature-eyebrow{ font-size:10px; }
-    .feature-meta{ font-size:11.5px; gap:10px; }
-
-    /* File rows — esconde meta e size no mobile */
-    .file-row{ padding:12px 14px; gap:10px; }
+    .feature-meta{ font-size:11px; gap:8px; flex-wrap:wrap; }
+    .feature-action{ flex-direction:row; flex-wrap:wrap; gap:8px; }
+    .btn-join{ font-size:12px; padding:8px 14px; }
+    /* File rows */
+    .file-row{ padding:11px 12px; gap:10px; }
     .file-row.active{ margin:4px; }
     .file-meta{ display:none; }
     .file-size{ display:none; }
-    .file-icon{ width:32px; height:32px; font-size:9px; border-radius:8px; }
+    .file-icon{ width:32px; height:32px; font-size:9px; border-radius:8px; flex-shrink:0; }
     .file-name{ font-size:12.5px; }
-    .file-name span{ font-size:11px; }
-
-    /* Section heads */
-    .section-head h2{ font-size:14.5px; }
+    .file-name span{ font-size:10.5px; }
+    /* Section */
     .section-head{ margin-bottom:10px; }
-
-    /* Todo card */
-    .todo-card{ padding:14px 14px; }
+    .section-head h2{ font-size:14px; }
+    /* Todo */
+    .todo-card{ padding:12px 12px; }
     .todo-form-wide input{ font-size:12.5px; padding:10px 12px; }
-    .todo-add-btn{ width:36px; height:36px; font-size:17px; }
-    .todo-item{ padding:11px 2px; gap:10px; }
+    .todo-add-btn{ width:36px; height:36px; }
+    .todo-item{ padding:10px 2px; gap:10px; }
     .todo-text{ font-size:12.5px; }
-
-    /* News rows */
-    .news-row{ padding:12px 14px; gap:10px; }
+    /* News */
+    .news-row{ padding:11px 12px; gap:10px; }
     .news-source-icon{ width:32px; height:32px; border-radius:8px; font-size:8.5px; }
-    .news-title{ font-size:12.5px; -webkit-line-clamp:3; }
+    .news-title{ font-size:12.5px; }
     .news-meta{ font-size:10.5px; }
-
-    /* Relógio — mostrar no banner em vez do header (já hidden) */
-    .banner-clock{
-      display:flex !important;
-      align-items:center;
-      gap:6px;
-      font-size:11px;
-      color:rgba(255,255,255,0.88);
-      font-family:'JetBrains Mono', monospace;
-      margin-bottom:6px;
-    }
-
     /* Chips */
-    .chips{ flex-wrap:wrap; }
-    .chip{ font-size:11.5px; padding:6px 12px; }
-
-    /* Stack cards */
-    .stack{ gap:12px; margin-bottom:16px; }
-    .card{ padding:16px 16px; }
-
-    /* Page label gap */
-    .page-label{ margin-top:4px; }
+    .chips{ flex-wrap:wrap; gap:6px; }
+    .chip{ font-size:11.5px; padding:6px 11px; }
   }
 
   /* =====================================================
      RESPONSIVO — MOBILE PEQUENO (≤ 420px)
-     Ajustes finos para telas tipo iPhone SE
      ===================================================== */
   @media (max-width: 420px) {
-    .banner-text h1{ font-size:17px; }
-    .section-head h2{ font-size:13.5px; }
-    .feature-title{ font-size:13.5px; }
-    .nav-item span{ font-size:8.5px; }
-    .header-right{ gap:7px; }
-    .icon-btn{ width:33px; height:33px; }
+    .banner-text h1{ font-size:15px; }
+    .banner-text p{ display:none; }
+    .banner-illustration img{ width:58px; height:58px; }
+    .section-head h2{ font-size:13px; }
+    .feature-title{ font-size:13px; }
+    .nav-item span{ font-size:8px; }
+    .nav-item{ padding:6px 8px; }
+    .header-right{ gap:6px; }
+    .icon-btn{ width:32px; height:32px; }
     .avatar{ width:30px; height:30px; font-size:11px; }
-    .profile-name{ display:none; } /* só avatar, sem nome */
+    .profile-name{ display:none; }
+    .content{ padding:12px 10px 16px; }
   }
+
 </style>
 </head>
 <body>
